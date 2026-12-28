@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blinkle.vercel.app/sitemap.xml
