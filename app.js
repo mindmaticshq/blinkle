@@ -16,3 +16,9 @@ const box=$('#quiz');if(box){let i=0;const ask=()=>{box.innerHTML=`<span>TRUE OR
 box.onclick=e=>{const a=e.target.dataset.a;if(a!==undefined){const ok=+a==Q[i][1];box.innerHTML=`<p>${ok?'🎉 Yes! You got it.':'🙈 Not quite.'} It is ${Q[i][1]?'true':'false'}.</p><p><a href="/${Q[i][2]}">Read why</a></p><button class="btn" data-n="1">Next one</button>`}else if(e.target.dataset.n){i=(i+1)%Q.length;ask()}};ask()}
 const sh=$('#share');if(sh)sh.onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);sh.textContent='Link copied!'}}catch(e){}};
 const m=$('#mail');if(m){const a=['blinklefacts','gmail.com'].join('@');m.href='mailto:'+a;m.textContent=a}
+
+;(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
+function set(o){b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+document.addEventListener('click',function(e){if(!b.contains(e.target)&&(!m.contains(e.target)||e.target.closest('a')))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
